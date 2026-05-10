@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Plan2Bill – כתב כמויות מדויק לבנייה פרטית. מנע חריגות תקציב. קבל כתב כמויות תוך 48 שעות."/>
+  <title>Plan2Bill | בנה בביטחון. חסוך אמיתי.</title>
+
+  <!-- Rubik – תומך עברית מלא -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* ═══════════════════════════ TOKENS ═══════════════════════════ */
+    :root {
+      --orange:   #E8721A;
+      --orange-h: #D0641A;
+      --navy:     #1B3052;
+      --navy-dk:  #0F1E38;
+      --teal:     #10B8C8;
+      --teal-bg:  rgba(16,184,200,.1);
+      --hero-bg:  #EEF3FB;
+      --white:    #FFFFFF;
+      --grey-bg:  #F7F9FC;
+      --txt:      #0F1E38;
+      --txt-b:    #64748B;
+      --txt-m:    #94A3B8;
+      --border:   #E2E8F0;
+      --r:        12px;
+      --sh-sm:    0 2px 8px rgba(15,30,56,.07);
+      --sh-md:    0 8px 32px rgba(15,30,56,.12);
+      --sh-lg:    0 16px 48px rgba(15,30,56,.18);
+    }
+
+    /* ═══════════════════════════ RESET ════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Rubik', Arial, sans-serif;
+      color: var(--txt);
+      background: var(--white);
+      direction: rtl;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* ═══════════════════════════ LAYOUT ═══════════════════════════ */
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /*
+     * GRID HELPER - כל ה-grids האלה עובדים ב-LTR כדי שהעמודות
+     * יהיו: ראשונה = שמאל, שניה = ימין - בדיוק כמו בעיצוב המקורי.
+     * הטקסט בתוך כל תא נשאר RTL כי על כל ילד ישיר יש direction:rtl.
+     */
+    .ltr-grid {
+      display: grid;
+      direction: ltr;   /* קובע סדר עמודות: ראשון=שמאל, שני=ימין */
+    }
+    .ltr-grid > * {
+      direction: rtl;   /* משחזר RTL בתוכן */
+    }
+
+    /* ═══════════════════════════ BUTTONS ══════════════════════════ */
+    .btn-orange {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 14px 28px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(232,114,26,.35);
+      transition: background .2s, transform .15s, box-shadow .2s;
+    }
+    .btn-orange:hover { background: var(--orange-h); transform: translateY(-2px); }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--navy);
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 13px 26px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-outline:hover { border-color: var(--navy); background: rgba(15,30,56,.04); }
+
+    /* ═══════════════════════════ NAV ══════════════════════════════ */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100;
+    }
+    /* nav פנימי ב-LTR: לוגו שמאל, כפתורים ימין */
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;      /* לוגו → שמאל, כפתורים → ימין */
+      padding: 16px 0;
+    }
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: var(--navy-dk);
+      letter-spacing: -0.5px;
+      direction: ltr;
+    }
+    .nav-logo span { color: var(--orange); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      direction: ltr;
+    }
+    .nav-phone {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--txt-b);
+      direction: ltr;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .nav-phone:hover { color: var(--navy); }
+
+    /* ═══════════════════════════ HERO ═════════════════════════════ */
+    .hero {
+      background: var(--hero-bg);
+      padding: 72px 0 90px;
+      overflow: hidden;
+    }
+    /* hero-grid: עמודה שמאל=כרטיס, עמודה ימין=טקסט */
+    .hero-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    /* ── כרטיס UI שמאל ── */
+    .hero-card-wrap {
+      position: relative;
+      padding-bottom: 48px;   /* מקום לכרטיס הצף */
+    }
+    .hero-ui-card {
+      background: var(--navy);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: var(--sh-lg);
+    }
+    .ui-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: rtl;
+      margin-bottom: 18px;
+    }
+    .ui-card-meta strong {
+      display: block;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,.82);
+      font-weight: 600;
+      margin-bottom: 2px;
+      text-align: right;
+    }
+    .ui-card-meta span {
+      font-size: 0.76rem;
+      color: rgba(255,255,255,.4);
+      text-align: right;
+      display: block;
+    }
+    .ui-icon-btn {
+      width: 40px; height: 40px;
+      background: var(--teal);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+
+    .b-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255,255,255,.07);
+      border-radius: 10px;
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      direction: rtl;
+    }
+    .b-row:last-child { margin-bottom: 0; }
+    .b-left  { display: flex; align-items: center; gap: 9px; }  /* dot + label (RTL=ימין) */
+    .b-right { display: flex; align-items: center; gap: 9px; }  /* amount + badge (RTL=שמאל) */
+    .bdot {
+      width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
+    }
+    .bdot-teal   { background: var(--teal); }
+    .bdot-orange { background: var(--orange); }
+    .bdot-grey   { background: rgba(255,255,255,.25); }
+    .bdot-blue   { background: #60A5FA; }
+    .b-label {
+      font-size: 0.87rem; color: rgba(255,255,255,.85); font-weight: 500;
+    }
+    .b-amount {
+      font-size: 0.9rem; font-weight: 700; color: #fff; direction: ltr;
+    }
+    .sbadge {
+      font-size: 0.7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px; white-space: nowrap;
+    }
+    .sbadge-done  { background: rgba(34,197,94,.2);  color: #4ADE80; }
+    .sbadge-prog  { background: rgba(245,158,11,.2); color: #FCD34D; }
+    .sbadge-wait  { background: rgba(96,165,250,.2); color: #93C5FD; }
+
+    /* כרטיס חיסכון צף - מתחת לכרטיס, יוצא שמאלה */
+    .savings-float {
+      position: absolute;
+      bottom: 0;
+      left: 12px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: var(--sh-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 210px;
+      direction: rtl;
+    }
+    .sav-icon {
+      width: 38px; height: 38px;
+      background: rgba(34,197,94,.1);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .sav-num  { font-size: 1.05rem; font-weight: 800; color: var(--teal); line-height: 1.1; }
+    .sav-desc { font-size: 0.72rem; color: var(--txt-b); margin-top: 2px; }
+
+    /* ── Hero Copy ימין ── */
+    .hero-copy { }
+    .hero-h1 {
+      font-size: clamp(2.2rem, 4vw, 3.3rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--navy-dk);
+      margin-bottom: 20px;
+      text-align: right;
+    }
+    .hero-h1 .accent { color: var(--orange); display: block; }
+    .hero-lead {
+      font-size: 1.05rem;
+      color: var(--txt-b);
+      margin-bottom: 32px;
+      line-height: 1.75;
+      text-align: right;
+    }
+    .hero-lead strong { color: var(--navy-dk); font-weight: 700; }
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+      justify-content: flex-end;   /* כפתורים מיושרים לימין */
+    }
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: flex-end;
+    }
+    .tpill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 13px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--txt-b);
+      box-shadow: var(--sh-sm);
+    }
+
+    /* ═══════════════════════════ STATS BAR ════════════════════════ */
+    .stats-bar { background: var(--navy); padding: 40px 0; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      direction: ltr;   /* סדר מספרים: שמאל→ימין */
+    }
+    .stat-item {
+      text-align: center;
+      padding: 0 20px;
+      direction: rtl;
+    }
+    /* מפריד בין עמודות */
+    .stat-item + .stat-item {
+      border-right: 1px solid rgba(255,255,255,.12);
+    }
+    .stat-num {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+      margin-bottom: 8px;
+      direction: ltr;
+      display: block;
+    }
+    .stat-num sup {
+      font-size: 1.1rem;
+      font-weight: 700;
+      vertical-align: super;
+      color: var(--teal);
+    }
+    .stat-num .pfx { font-size: 1.5rem; color: var(--teal); }
+    .stat-lbl {
+      font-size: 0.83rem;
+      color: rgba(255,255,255,.5);
+      font-weight: 500;
+    }
+
+    /* ═══════════════════════════ SECTION LABEL ════════════════════ */
+    .sec-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    /* הקו מופיע לשמאל הטקסט (RTL = אחרי) */
+    .sec-tag::after {
+      content: '';
+      display: block;
+      width: 30px; height: 2px;
+      background: var(--teal);
+      border-radius: 2px;
+    }
+    h2.sec-title {
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 900;
+      color: var(--navy-dk);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+    p.sec-sub {
+      font-size: 0.98rem;
+      color: var(--txt-b);
+      line-height: 1.7;
+      margin-bottom: 34px;
+      text-align: right;
+    }
+
+    /* ═══════════════════════════ ABOUT ════════════════════════════ */
+    .about-sec { padding: 88px 0; background: var(--white); }
+    /* about-grid: שמאל=כרטיס progress, ימין=טקסט */
+    .about-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    /* כרטיס progress שמאל */
+    .about-card-wrap {
+      position: relative;
+      padding-bottom: 48px;
+    }
+    .about-ui-card {
+      background: var(--navy);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: var(--sh-lg);
+    }
+    .acard-title {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,.4);
+      font-weight: 500;
+      margin-bottom: 18px;
+      text-align: center;
+      direction: rtl;
+    }
+    .prog-item {
+      background: rgba(255,255,255,.07);
+      border-radius: 10px;
+      padding: 14px 15px;
+      margin-bottom: 10px;
+      direction: rtl;
+    }
+    .prog-item:last-child { margin-bottom: 0; }
+    .prog-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .prog-name { font-size: 0.87rem; color: rgba(255,255,255,.85); font-weight: 500; }
+    .prog-icon {
+      width: 30px; height: 30px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; flex-shrink: 0;
+    }
+    .pi-teal   { background: rgba(16,184,200,.2); }
+    .pi-orange { background: rgba(232,114,26,.2); }
+    .pi-grey   { background: rgba(255,255,255,.1); }
+    .prog-track {
+      display: flex; align-items: center; gap: 10px;
+      direction: ltr;   /* פס מתמלא משמאל לימין */
+    }
+    .prog-bar {
+      flex: 1; height: 6px;
+      background: rgba(255,255,255,.1);
+      border-radius: 3px; overflow: hidden;
+    }
+    .prog-fill { height: 100%; border-radius: 3px; }
+    .pf-teal   { background: var(--teal); }
+    .pf-orange { background: var(--orange); }
+    .prog-pct  { font-size: 0.76rem; font-weight: 700; color: rgba(255,255,255,.55); min-width: 28px; }
+
+    /* כרטיס חיסכון צף - about */
+    .about-float {
+      position: absolute;
+      bottom: 0;
+      left: 12px;
+      background: var(--white);
+      border-radius: 14px;
+      padding: 13px 16px;
+      box-shadow: var(--sh-md);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 230px;
+      direction: rtl;
+    }
+
+    /* features ימין */
+    .feat-list { display: flex; flex-direction: column; gap: 26px; }
+    .feat-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      direction: rtl;
+    }
+    .feat-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      border-radius: 12px;
+      background: var(--grey-bg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .feat-txt h3 {
+      font-size: 0.98rem; font-weight: 700;
+      color: var(--navy-dk); margin-bottom: 4px; text-align: right;
+    }
+    .feat-txt p {
+      font-size: 0.87rem; color: var(--txt-b);
+      line-height: 1.65; text-align: right;
+    }
+
+    /* ═══════════════════════════ HOW IT WORKS ═════════════════════ */
+    .how-sec { padding: 88px 0; background: var(--grey-bg); }
+    .how-hdr { text-align: center; margin-bottom: 52px; }
+    .how-hdr .sec-tag { justify-content: center; }
+    .how-hdr .sec-tag::after { display: none; }
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      direction: rtl;   /* 1 = ימין, 2 = אמצע, 3 = שמאל */
+    }
+    .step-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 32px 26px;
+      box-shadow: var(--sh-sm);
+      text-align: right;
+      direction: rtl;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center; justify-content: center;
+      width: 48px; height: 48px;
+      background: var(--navy);
+      color: var(--teal);
+      font-size: 1.2rem; font-weight: 900;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .step-card h3 {
+      font-size: 1rem; font-weight: 800;
+      color: var(--navy-dk); margin-bottom: 9px;
+    }
+    .step-card p { font-size: 0.87rem; color: var(--txt-b); line-height: 1.65; }
+
+    /* ═══════════════════════════ FORM ═════════════════════════════ */
+    .form-sec { padding: 88px 0; background: var(--white); }
+    /* form-grid: שמאל=copy, ימין=form */
+    .form-grid {
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .form-perks { display: flex; flex-direction: column; gap: 14px; margin-top: 4px; }
+    .perk {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.9rem; color: var(--txt-b);
+      direction: rtl;
+    }
+    .perk-ck {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: var(--teal-bg);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--teal);
+      font-size: 0.78rem; font-weight: 900;
+    }
+
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 34px 30px;
+      box-shadow: var(--sh-md);
+    }
+    .fc-title { font-size: 1.15rem; font-weight: 800; color: var(--navy-dk); margin-bottom: 4px; text-align: right; }
+    .fc-sub   { font-size: 0.83rem; color: var(--txt-m); margin-bottom: 24px; text-align: right; }
+    .fld { margin-bottom: 14px; }
+    .fld label {
+      display: block; font-size: 0.82rem; font-weight: 600;
+      color: var(--navy-dk); margin-bottom: 6px; text-align: right;
+    }
+    .fld input, .fld select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.93rem;
+      font-family: 'Rubik', sans-serif;
+      color: var(--txt);
+      background: var(--white);
+      direction: rtl;
+      transition: border-color .2s;
+    }
+    .fld input[type="tel"],
+    .fld input[type="email"] { direction: ltr; text-align: right; }
+    .fld input:focus, .fld select:focus { outline: none; border-color: var(--teal); }
+
+    .upload-zone {
+      display: block;
+      border: 2px dashed var(--border);
+      border-radius: 9px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .upload-zone:hover { border-color: var(--teal); background: var(--teal-bg); }
+    .upload-zone input[type="file"] { display: none; }
+    .upl-ico  { font-size: 1.8rem; margin-bottom: 6px; }
+    .upl-main { font-size: 0.86rem; font-weight: 700; color: var(--navy-dk); margin-bottom: 3px; }
+    .upl-hint { font-size: 0.74rem; color: var(--txt-m); }
+    #fname    { font-size: 0.76rem; color: var(--teal); font-weight: 600; margin-top: 5px; min-height: 15px; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--orange);
+      color: #fff;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 16px rgba(232,114,26,.35);
+      transition: background .2s, transform .15s;
+    }
+    .submit-btn:hover { background: var(--orange-h); transform: translateY(-1px); }
+    .form-note { font-size: 0.72rem; color: var(--txt-m); text-align: center; margin-top: 10px; }
+
+    .success-box { display: none; text-align: center; padding: 24px 16px; }
+    .success-box .ico { font-size: 2.8rem; margin-bottom: 12px; }
+    .success-box h3  { font-size: 1.15rem; font-weight: 800; color: var(--navy-dk); margin-bottom: 8px; }
+    .success-box p   { font-size: 0.88rem; color: var(--txt-b); margin-bottom: 16px; }
+
+    /* ═══════════════════════════ FOOTER ═══════════════════════════ */
+    footer { background: var(--navy-dk); padding: 40px 0; }
+    .foot-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      direction: ltr;
+    }
+    .foot-logo { font-size: 1.3rem; font-weight: 900; color: rgba(255,255,255,.6); direction: ltr; }
+    .foot-logo span { color: var(--orange); }
+    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .foot-links a { font-size: 0.83rem; color: rgba(255,255,255,.38); transition: color .2s; }
+    .foot-links a:hover { color: var(--teal); }
+    .foot-copy {
+      font-size: 0.76rem; color: rgba(255,255,255,.25);
+      text-align: center; margin-top: 22px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      direction: rtl;
+    }
+
+    /* ═══════════════════════════ WHATSAPP ═════════════════════════ */
+    .wa-btn {
+      position: fixed; bottom: 24px; left: 24px;
+      width: 52px; height: 52px;
+      background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 16px rgba(37,211,102,.45);
+      z-index: 999;
+      transition: transform .2s;
+    }
+    .wa-btn:hover { transform: scale(1.1); }
+    .wa-btn svg { width: 28px; height: 28px; fill: #fff; }
+
+    /* ═══════════════════════════ FADE-IN ══════════════════════════ */
+    .fade { opacity: 0; transform: translateY(20px); transition: opacity .5s ease, transform .5s ease; }
+    .fade.in { opacity: 1; transform: none; }
+
+    /* ═══════════════════════════ RESPONSIVE ═══════════════════════ */
+    @media (max-width: 860px) {
+      .hero-grid, .about-grid, .form-grid {
+        grid-template-columns: 1fr !important;
+        direction: rtl !important;
+        gap: 32px;
+      }
+      .hero-grid > *, .about-grid > *, .form-grid > * { direction: rtl; }
+
+      /* במובייל: טקסט למעלה, כרטיס למטה */
+      .hero-card-wrap  { order: 2; padding-bottom: 60px; }
+      .hero-copy       { order: 1; }
+      .about-card-wrap { order: 2; padding-bottom: 60px; }
+      .about-copy      { order: 1; }
+
+      .hero-btns, .trust-pills { justify-content: flex-start; }
+      .hero-h1 { font-size: clamp(2rem, 6vw, 2.6rem); }
+
+      /* stats: 2×2 grid */
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .stat-item + .stat-item { border-right: none; }
+      .stat-item:nth-child(2) { border-right: 1px solid rgba(255,255,255,.12); }
+      .stat-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,.12); }
+      .stat-item:nth-child(4) { border-top: 1px solid rgba(255,255,255,.12); border-right: 1px solid rgba(255,255,255,.12); }
+      .stat-item { padding: 24px 16px; }
+
+      /* steps: 1 column */
+      .steps-grid { grid-template-columns: 1fr; }
+      .step-card { text-align: right; }
+
+      /* floating cards become static */
+      .savings-float, .about-float {
+        position: static;
+        margin-top: 16px;
+        box-shadow: none;
+        border: 1px solid var(--border);
+        min-width: unset;
+        width: 100%;
+      }
+
+      .form-card { padding: 26px 20px; }
+      .sec-title { font-size: 1.6rem; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-h1   { font-size: 1.85rem; }
+      .stat-num  { font-size: 2rem; }
+      .nav-phone { display: none; }
+      .hero-btns { flex-direction: column; align-items: stretch; }
+      .btn-orange, .btn-outline { justify-content: center; }
+      .trust-pills { gap: 7px; }
+      .tpill { font-size: 0.75rem; padding: 5px 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════ HEADER ════════════════════════ -->
+<header class="site-header">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">Plan<span>2</span>Bill</div>
+      <div class="nav-actions">
+        <a class="btn-orange" href="#form-sec" style="padding:10px 20px;font-size:.9rem;">קבלו הצעה חינם</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ════════════════════════ HERO ════════════════════════════ -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid ltr-grid">
+
+      <!-- עמודה שמאל: כרטיס UI -->
+      <div class="hero-card-wrap fade">
+        <div class="hero-ui-card">
+          <div class="ui-card-top">
+            <div class="ui-card-meta">
+              <strong>כתב כמויות - סה"כ עד כה</strong>
+              <span>עודכן לאחרונה: היום</span>
+            </div>
+            <div class="ui-icon-btn">📄</div>
+          </div>
+
+          <div class="b-row">
+            <div class="b-left">
+              <span class="bdot bdot-teal"></span>
+              <span class="b-label">עבודות בטון ויסודות</span>
+            </div>
+            <div class="b-right">
+              <span class="b-amount">₪148,000</span>
+              <span class="sbadge sbadge-done">הושלם</span>
+            </div>
+          </div>
+
+          <div class="b-row">
+            <div class="b-left">
+              <span class="bdot bdot-orange"></span>
+              <span class="b-label">עבודות חשמל ואינסטלציה</span>
+            </div>
+            <div class="b-right">
+              <span class="b-amount">₪92,500</span>
+              <span class="sbadge sbadge-prog">בתהליך</span>
+            </div>
+          </div>
+
+          <div class="b-row">
+            <div class="b-left">
+              <span class="bdot bdot-grey"></span>
+              <span class="b-label">גמר ואריחים</span>
+            </div>
+            <div class="b-right">
+              <span class="b-amount">₪67,200</span>
+              <span class="sbadge sbadge-wait">ממתין</span>
+            </div>
+          </div>
+
+          <div class="b-row" style="opacity:.6">
+            <div class="b-left">
+              <span class="bdot bdot-blue"></span>
+              <span class="b-label">סה"כ פרויקט</span>
+            </div>
+            <div class="b-right"></div>
+          </div>
+        </div>
+
+        <!-- כרטיס חיסכון צף -->
+        <div class="savings-float">
+          <div class="sav-icon">📈</div>
+          <div>
+            <div class="sav-num">חסכת 23%</div>
+            <div class="sav-desc">ביחס להערכה ראשונית</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- עמודה ימין: טקסט -->
+      <div class="hero-copy fade" style="transition-delay:.12s">
+        <h1 class="hero-h1">
+          בנה בביטחון.
+          <span class="accent">חסוך אמיתי.</span>
+        </h1>
+        <p class="hero-lead">
+          כתב כמויות מדויק, רשימת הזמנות מפורטת ולוח זמנים מסודר -
+          תוך <strong>48 שעות</strong>. כי כשהמספרים ברורים, הבנייה זורמת.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-orange" href="#form-sec">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.69 13.6 19.79 19.79 0 011.6 5.05 2 2 0 013.57 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 10.91a16 16 0 006 6l.92-.92a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 18.33z"/></svg>
+            קבלו הצעה חינם
+          </a>
+          <a class="btn-outline" href="#about">
+            ראו איך עובדים
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </a>
+        </div>
+        <div class="trust-pills">
+          <span class="tpill">📊 ניסיון מוכח בשטח</span>
+          <span class="tpill">🛡️ מחיר שקוף מראש</span>
+          <span class="tpill">✓ מסירה תוך 48 שעות</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ STATS ════════════════════════════ -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-num">100<sup>%</sup></span>
+        <div class="stat-lbl">שביעות רצון</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">23<sup>%</sup></span>
+        <div class="stat-lbl">חיסכון ממוצע ללקוח</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num"><span class="pfx">+</span>100</span>
+        <div class="stat-lbl">פרויקטים מוצלחים</div>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">48<sup style="color:var(--teal);font-size:.95rem;">ש׳</sup></span>
+        <div class="stat-lbl">זמן אספקה מובטח</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════ ABOUT ════════════════════════════ -->
+<section class="about-sec" id="about">
+  <div class="container">
+    <div class="about-grid ltr-grid">
+
+      <!-- עמודה שמאל: כרטיס progress -->
+      <div class="about-card-wrap fade">
+        <div class="about-ui-card">
+          <div class="acard-title">עלויות פרויקט לפי קטגוריה</div>
+
+          <div class="prog-item">
+            <div class="prog-top">
+              <span class="prog-name">עבודות קרקע ובטון</span>
+              <div class="prog-icon pi-teal">▢</div>
+            </div>
+            <div class="prog-track">
+              <div class="prog-bar"><div class="prog-fill pf-teal" style="width:78%"></div></div>
+              <span class="prog-pct">78%</span>
+            </div>
+          </div>
+
+          <div class="prog-item">
+            <div class="prog-top">
+              <span class="prog-name">חשמל ואינסטלציה</span>
+              <div class="prog-icon pi-orange">⚡</div>
+            </div>
+            <div class="prog-track">
+              <div class="prog-bar"><div class="prog-fill pf-orange" style="width:54%"></div></div>
+              <span class="prog-pct">54%</span>
+            </div>
+          </div>
+
+          <div class="prog-item" style="opacity:.55">
+            <div class="prog-top">
+              <span class="prog-name">גמר ועבודות פנים</span>
+              <div class="prog-icon pi-grey">🏠</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- כרטיס חיסכון צף - about -->
+        <div class="about-float">
+          <div class="sav-icon">📈</div>
+          <div>
+            <div class="sav-num">חיסכון ממוצע 23%</div>
+            <div class="sav-desc">בהשוואה לפרויקטים ללא כתב כמויות</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- עמודה ימין: טקסט + features -->
+      <div class="about-copy fade" style="transition-delay:.12s">
+        <div class="sec-tag">על השירות שלנו</div>
+        <h2 class="sec-title">
+          בנייה בלי הפתעות - <br/>
+          זה לא חלום, זה Plan2Bill
+        </h2>
+        <p class="sec-sub">
+          הסיבה מספר אחת לחריגות תקציב בבנייה היא פשוטה: אין מספרים
+          ברורים מראש. אנחנו נותנים לכם בדיוק את זה - לפני שמגיעים לשטח.
+        </p>
+
+        <div class="feat-list">
+          <div class="feat-item">
+            <div class="feat-icon">📋</div>
+            <div class="feat-txt">
+              <h3>פירוט על פי תוכניות</h3>
+              <p>מנתחים את תוכניות הבנייה שלכם ומפיקים כתב כמויות מדויק לכל פריט.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon" style="color:var(--orange)">📊</div>
+            <div class="feat-txt">
+              <h3>השוואת הצעות קבלנים</h3>
+              <p>עם בסיס אחיד לכולם - תשוו הצעות מחיר בצורה הוגנת ומדויקת.</p>
+            </div>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🕐</div>
+            <div class="feat-txt">
+              <h3>48 שעות - לא שבועות</h3>
+              <p>קיבלתם מסמך מקצועי מלא ומוכן לעבודה תוך יומיים בלבד.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ HOW ══════════════════════════════ -->
+<section class="how-sec" id="how">
+  <div class="container">
+    <div class="how-hdr fade">
+      <div class="sec-tag">השירותים שלנו</div>
+      <h2 class="sec-title" style="text-align:center">שלושה צעדים לשקט נפשי</h2>
+      <p class="sec-sub" style="text-align:center;margin:0 auto">מהתוכניות שלך - לכתב כמויות מלא, תוך 48 שעות.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade">
+        <div class="step-num">1</div>
+        <h3>מעלה תוכניות</h3>
+        <p>תוכניות אדריכל, קונסטרוקציה, חשמל, אינסטלציה - PDF או DWG. נשמר מאובטח ופרטי.</p>
+      </div>
+      <div class="step-card fade" style="transition-delay:.1s">
+        <div class="step-num">2</div>
+        <h3>אנחנו מנתחים ומחשבים</h3>
+        <p>צוות המומחים שלנו מחשב כמויות לפי תקנים ישראלים ומייצר כתב כמויות מפורט לכל מקצוע.</p>
+      </div>
+      <div class="step-card fade" style="transition-delay:.2s">
+        <div class="step-num">3</div>
+        <h3>מקבל קובץ מוכן למכרז</h3>
+        <p>תוך 48 שעות - Excel מסודר שאפשר לשלוח לכל קבלן ולהשוות הצעות בצורה הוגנת.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ FORM ════════════════════════════ -->
+<section class="form-sec" id="form-sec">
+  <div class="container">
+    <div class="form-grid ltr-grid">
+
+      <!-- עמודה שמאל: copy -->
+      <div class="fade">
+        <div class="sec-tag">התחל עכשיו</div>
+        <h2 class="sec-title">קבל הצעת מחיר<br/>תוך 24 שעות</h2>
+        <p class="sec-sub">
+          מלא את הטופס, העלה תוכניות - ואנחנו ניצור קשר עם מחיר
+          מדויק לפרויקט שלך.
+        </p>
+        <div class="form-perks">
+          <div class="perk"><div class="perk-ck">✓</div> ניתוח ראשוני ללא עלות</div>
+          <div class="perk"><div class="perk-ck">✓</div> מחיר קבוע לפרויקט - ללא הפתעות</div>
+          <div class="perk"><div class="perk-ck">✓</div> תוצאה תוך 48 שעות ממועד אישור</div>
+          <div class="perk"><div class="perk-ck">✓</div> סודיות מוחלטת של התוכניות שלך</div>
+        </div>
+      </div>
+
+      <!-- עמודה ימין: form card -->
+      <div class="fade" style="transition-delay:.12s">
+        <div class="form-card">
+          <div class="fc-title">📋 שלח תוכניות - קבל הצעה</div>
+          <div class="fc-sub">מלא פרטים ונחזור אליך תוך שעות ספורות</div>
+
+          <form id="lead-form" novalidate>
+            <div class="fld">
+              <label>שם מלא *</label>
+              <input type="text" name="name" placeholder="ישראל ישראלי" required/>
+            </div>
+            <div class="fld">
+              <label>טלפון *</label>
+              <input type="tel" name="phone" placeholder="050-0000000" required/>
+            </div>
+            <div class="fld">
+              <label>אימייל</label>
+              <input type="email" name="email" placeholder="israel@gmail.com"/>
+            </div>
+            <div class="fld">
+              <label>סוג הפרויקט</label>
+              <select name="project">
+                <option value="">בחר סוג פרויקט...</option>
+                <option>בנייה פרטית – בית חד-משפחתי</option>
+                <option>הרחבה / תוספת בנייה</option>
+                <option>שיפוץ מקיף</option>
+                <option>דירה חדשה</option>
+                <option>אחר</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label>תוכניות (PDF / DWG)</label>
+              <label class="upload-zone" for="file-in">
+                <input type="file" id="file-in" name="files" accept=".pdf,.dwg,.dxf,.jpg,.png" multiple/>
+                <div class="upl-ico">📁</div>
+                <div class="upl-main">לחץ להעלאת קבצים</div>
+                <div class="upl-hint">PDF, DWG, DXF, תמונות - עד 50MB</div>
+                <div id="fname"></div>
+              </label>
+            </div>
+            <button type="submit" class="submit-btn">שלח ← קבל הצעת מחיר חינם</button>
+            <p class="form-note">🔒 פרטיך ותוכניותיך נשמרים בפרטיות מוחלטת</p>
+          </form>
+
+          <div class="success-box" id="success-box">
+            <div class="ico">✅</div>
+            <h3>תודה, קיבלנו!</h3>
+            <p>ניצור איתך קשר תוך 24 שעות עם הצעת מחיר מפורטת.</p>
+            <a class="btn-orange" href="mailto:Plan2Bill@gmail.com">שלח לנו מייל</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════ FOOTER ══════════════════════════ -->
+<footer>
+  <div class="container">
+    <div class="foot-inner">
+      <div class="foot-logo">Plan<span>2</span>Bill</div>
+      <div class="foot-links">
+        <a href="mailto:Plan2Bill@gmail.com">Plan2Bill@gmail.com</a>
+        <a href="#about">על השירות</a>
+        <a href="#how">איך זה עובד</a>
+        <a href="#form-sec">קבל הצעה</a>
+      </div>
+    </div>
+    <p class="foot-copy">© 2025 Plan2Bill | כתב כמויות מדויק לבנייה פרטית | כל הזכויות שמורות</p>
+  </div>
+</footer>
+
+
+
+
+<script>
+  // File name display
+  document.getElementById('file-in').addEventListener('change', function () {
+    document.getElementById('fname').textContent = this.files.length
+      ? '✓ ' + Array.from(this.files).map(f => f.name).join(', ')
+      : '';
+  });
+
+  // Form submit
+  document.getElementById('lead-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name  = this.querySelector('[name=name]').value.trim();
+    const phone = this.querySelector('[name=phone]').value.trim();
+    if (!name || !phone) { alert('נא למלא שם וטלפון'); return; }
+    this.style.display = 'none';
+    document.getElementById('success-box').style.display = 'block';
+  });
+
+  // Scroll fade-in
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+
+</body>
+</html>
